@@ -1,0 +1,149 @@
+/* Conchena enguachinao — hoja de estilos única, sin dependencias externas */
+:root {
+  --arena: #f6efe2;
+  --arena-2: #efe4cf;
+  --mar: #0d5c63;
+  --mar-osc: #083d42;
+  --espuma: #e8f4f2;
+  --coral: #d9643a;
+  --tinta: #1f2a2c;
+  --tinta-2: #4a5759;
+  --borde: #dccfb6;
+  --radio: 14px;
+  --ancho: 46rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.075rem;
+  line-height: 1.7;
+  color: var(--tinta);
+  background: var(--arena);
+}
+
+a { color: var(--mar); text-underline-offset: 3px; }
+a:hover { color: var(--coral); }
+
+img, svg { max-width: 100%; height: auto; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* Cabecera */
+.cabecera {
+  background: var(--mar-osc);
+  color: var(--espuma);
+}
+.cabecera .dentro {
+  max-width: 64rem; margin: 0 auto; padding: .9rem 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+}
+.marca {
+  display: flex; align-items: center; gap: .6rem;
+  color: var(--espuma); text-decoration: none; font-weight: bold; letter-spacing: .02em;
+}
+.marca img { width: 34px; height: 34px; }
+.menu { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; list-style: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .95rem; }
+.menu a { color: var(--espuma); text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { color: #ffd2b8; text-decoration: underline; }
+
+/* Portada */
+.portada {
+  background:
+    radial-gradient(ellipse at 20% 120%, rgba(255,255,255,.35), transparent 60%),
+    linear-gradient(180deg, var(--mar) 0%, #1a7b82 55%, #7fb9b3 100%);
+  color: #fff;
+}
+.portada .dentro {
+  max-width: 64rem; margin: 0 auto; padding: 3.2rem 1.25rem 2.6rem;
+  display: grid; grid-template-columns: 1.3fr .9fr; gap: 2rem; align-items: center;
+}
+.portada h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; margin: 0 0 .8rem; }
+.portada p.entradilla { font-size: 1.18rem; margin: 0 0 1.2rem; max-width: 34rem; }
+.portada .ilustracion { justify-self: center; width: min(320px, 80%); }
+.migas { font-family: system-ui, sans-serif; font-size: .85rem; opacity: .9; margin-bottom: .6rem; }
+.migas a { color: #fff; }
+
+.boton {
+  display: inline-block; background: var(--coral); color: #fff; text-decoration: none;
+  padding: .65rem 1.15rem; border-radius: 999px; font-family: system-ui, sans-serif; font-weight: 600;
+}
+.boton:hover { background: #bf532c; color: #fff; }
+
+/* Contenido */
+main { display: block; }
+.contenido { max-width: var(--ancho); margin: 0 auto; padding: 2.2rem 1.25rem 3rem; }
+.contenido h2 { color: var(--mar-osc); font-size: 1.65rem; line-height: 1.25; margin: 2.4rem 0 .6rem; }
+.contenido h3 { color: var(--mar-osc); font-size: 1.25rem; margin: 1.8rem 0 .4rem; }
+.contenido p { margin: 0 0 1rem; }
+
+.ficha {
+  background: #fffaf1; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1.1rem 1.3rem; margin: 1.4rem 0;
+}
+.ficha dt { font-weight: bold; color: var(--mar-osc); font-size: 1.2rem; }
+.ficha dd { margin: .2rem 0 1rem 0; }
+.ficha dd:last-child { margin-bottom: 0; }
+.etiqueta { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--tinta-2); font-style: italic; }
+
+.cita {
+  border-left: 4px solid var(--coral); margin: 1.4rem 0; padding: .4rem 0 .4rem 1.1rem;
+  font-style: italic; color: var(--tinta-2);
+}
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 1rem; margin: 1.3rem 0; }
+.tarjeta {
+  background: #fffaf1; border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .3rem;
+}
+.tarjeta img { width: 92px; height: 92px; align-self: center; }
+.tarjeta h3 { margin: .3rem 0 .1rem; font-size: 1.12rem; }
+.tarjeta p { font-size: .97rem; margin: 0; }
+.tarjeta .cientifico { font-style: italic; font-size: .88rem; color: var(--tinta-2); }
+
+figure { margin: 1.6rem 0; text-align: center; }
+figcaption { font-family: system-ui, sans-serif; font-size: .88rem; color: var(--tinta-2); margin-top: .4rem; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .98rem; background: #fffaf1; }
+th, td { border: 1px solid var(--borde); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--arena-2); color: var(--mar-osc); }
+
+/* Mareómetro */
+.mareometro {
+  background: var(--espuma); border: 1px solid #b9dad5; border-radius: var(--radio);
+  padding: 1.2rem 1.3rem; margin: 1.6rem 0; font-family: system-ui, sans-serif;
+}
+.mareometro h2 { margin-top: 0; font-family: Georgia, serif; }
+.mareometro label { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+.mareometro select, .mareometro input[type=range] { width: 100%; font-size: 1rem; }
+.mareometro select { padding: .4rem; border-radius: 8px; border: 1px solid #9cc7c1; background: #fff; }
+.medidor { height: 18px; background: #fff; border-radius: 999px; overflow: hidden; border: 1px solid #9cc7c1; margin: 1rem 0 .5rem; }
+.medidor span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7fb9b3, var(--mar)); transition: width .3s; }
+.veredicto { font-size: 1.05rem; font-weight: 600; color: var(--mar-osc); min-height: 3em; }
+
+/* Preguntas frecuentes */
+details { background: #fffaf1; border: 1px solid var(--borde); border-radius: 10px; padding: .7rem 1rem; margin: .6rem 0; }
+summary { cursor: pointer; font-weight: bold; color: var(--mar-osc); }
+details p { margin: .6rem 0 0; }
+
+/* Pie */
+.pie { background: var(--mar-osc); color: var(--espuma); font-family: system-ui, sans-serif; font-size: .92rem; }
+.pie .dentro { max-width: 64rem; margin: 0 auto; padding: 1.6rem 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+.pie a { color: #ffd2b8; }
+.pie p { margin: .2rem 0; }
+
+@media (max-width: 760px) {
+  .portada .dentro { grid-template-columns: 1fr; padding-top: 2.2rem; }
+  .portada .ilustracion { width: 200px; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .medidor span { transition: none; }
+}

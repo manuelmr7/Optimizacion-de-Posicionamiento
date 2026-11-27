@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manuelmr7.github.io/Optimizacion-de-Posicionamiento/sitemap.xml
